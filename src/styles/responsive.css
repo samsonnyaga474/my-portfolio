@@ -1,0 +1,152 @@
+/* responsive.css
+   Mobile and reduced-motion rules.
+   Kept in one place so breakpoints are easy to find.
+*/
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 0;
+  }
+
+  .hero-section {
+    padding-top: 6rem;
+  }
+
+  .hero-title {
+    max-width: 12ch;
+    font-size: clamp(2.75rem, 11vw, 4.5rem);
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions .tactile-button,
+  .hero-actions > .btn-secondary-accent {
+    min-width: 220px;
+    text-align: center;
+  }
+
+  .hero-actions .tactile-button-surface {
+    min-height: 56px;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .page-section {
+    padding: 5.5rem 0 4rem;
+  }
+
+  /* Keep mobile content in normal flow; ScrollSection still animates its exit. */
+  .scroll-section {
+    position: static;
+    min-height: auto;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .card-swap-content {
+    min-height: 210px;
+  }
+
+  .skills-groups {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-methods {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .container-narrow {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero-section {
+    padding-top: 5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.55rem, 12vw, 3.5rem);
+  }
+
+  .about-heading-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .card-swap {
+    gap: 0.55rem;
+  }
+
+  .card-swap-card {
+    min-height: 94px;
+    padding: 0.8rem;
+  }
+
+  .card-swap-content {
+    padding: 1.35rem;
+  }
+
+  .logo-loop-item {
+    min-height: 64px;
+    padding-inline: 1rem;
+  }
+
+  .contact-method {
+    padding: 1rem;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-primary-accent,
+  .btn-secondary-accent,
+  .nav-links a,
+  .contact-method,
+  .card-swap-card,
+  .project-card,
+  .project-visual img {
+    transition: none;
+  }
+
+  /* No transforms when reduced motion is requested */
+  .scroll-section {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .lanyard-badge.swinging,
+  .split-flap-char.is-flipping .split-flap-leaf,
+  .logo-loop-track,
+  .card-swap-content {
+    animation: none;
+  }
+
+  .logo-loop-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logo-loop-item:nth-child(n + 10) {
+    display: none;
+  }
+}

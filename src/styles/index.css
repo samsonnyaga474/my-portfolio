@@ -1,0 +1,119 @@
+
+/* index.css
+   Global styles for the portfolio.
+   This file holds CSS variables (colours, spacing, fonts),
+   a small reset, and base typography.
+*/
+
+:root {
+  /* Design colours */
+  --color-lime: #E3FF00;
+  --color-teal: #01A79E;
+  --color-orange: #FF6A00;
+  --color-near-black: #0C0B0B;
+  --color-dark-surface: #141414;
+  --color-white: #FFFFFF;
+  --color-paper: #F1EEE5;
+  --color-skill-teal: #18B6AA;
+  --color-education-lime: #DFFF00;
+  --color-contact-orange: #FF6A00;
+
+  /* Text colours */
+  --color-text: #FFFFFF;
+  --color-text-muted: #A0A0A0;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Typography */
+  --font-family: "Host Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-size-base: 1rem;
+  --line-height-base: 1.5;
+}
+
+/* Small, simple reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-near-black);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+p {
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-teal);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-lime);
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  color: var(--color-near-black);
+  background-color: var(--color-lime);
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* Images should never overflow */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-lime);
+  color: var(--color-near-black);
+  padding: 0.5rem 1rem;
+  z-index: 1100;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}

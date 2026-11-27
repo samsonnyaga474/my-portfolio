@@ -1,0 +1,538 @@
+/* components.css
+   Reusable UI pieces: buttons, badges, cards, nav links.
+   Kept simple and ordinary.
+*/
+
+/* Buttons */
+.btn-primary-accent {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background-color: var(--color-lime);
+  color: var(--color-near-black);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid var(--color-lime);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-primary-accent:hover {
+  background-color: #cfe800;
+  transform: translateY(-2px);
+}
+
+.btn-secondary-accent {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid #333333;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary-accent:hover {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+/* Badges / pills */
+.badge-soft {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--color-dark-surface);
+  color: var(--color-text-muted);
+  border: 1px solid #2a2a2a;
+}
+
+.badge-lime {
+  background-color: rgba(227, 255, 0, 0.12);
+  color: var(--color-lime);
+  border-color: rgba(227, 255, 0, 0.3);
+}
+
+.badge-orange {
+  background-color: rgba(255, 106, 0, 0.12);
+  color: var(--color-orange);
+  border-color: rgba(255, 106, 0, 0.3);
+}
+
+/* Simple card */
+.card-surface {
+  background-color: var(--color-dark-surface);
+  border: 1px solid #222222;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Skill pill */
+.skill-pill {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  margin: 0.25rem;
+  border-radius: 999px;
+  background-color: var(--color-dark-surface);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  border: 1px solid #2a2a2a;
+}
+
+/* Skill pill container */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Contact buttons */
+.contact-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* Muted helper text for placeholders */
+.placeholder-note {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+/* ---------- Mechanical Split Flap ---------- */
+
+.split-flap {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--color-white);
+}
+
+.split-flap-large {
+  font-size: clamp(0.82rem, 1.15vw, 1.05rem);
+}
+
+.split-flap-char {
+  position: relative;
+  display: inline-block;
+  width: 0.64em;
+  height: 1.45em;
+  flex: 0 0 0.64em;
+  perspective: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  background-color: #111111;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.035);
+}
+
+.split-flap-space {
+  width: 0.35em;
+  flex-basis: 0.35em;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.split-flap-half,
+.split-flap-leaf {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  overflow: hidden;
+  color: var(--color-lime);
+  line-height: 1.45em;
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.split-flap-half span,
+.split-flap-leaf span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.45em;
+}
+
+.split-flap-top {
+  top: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+}
+
+.split-flap-top span,
+.split-flap-leaf span {
+  top: 0;
+}
+
+.split-flap-bottom {
+  bottom: 0;
+  background: #191919;
+}
+
+.split-flap-bottom span {
+  top: -100%;
+}
+
+.split-flap-leaf {
+  top: 0;
+  z-index: 2;
+  transform-origin: center bottom;
+  background-color: #111111;
+  clip-path: inset(0 0 0 0);
+}
+
+.split-flap-char.is-flipping .split-flap-leaf {
+  animation: split-flap-turn 0.32s ease-in both;
+}
+
+@keyframes split-flap-turn {
+  0% {
+    transform: rotateX(0);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+/* ---------- Interactive Three.js Lanyard ---------- */
+
+.lanyard-wrapper {
+  position: relative;
+  width: min(100%, 560px);
+  height: min(78svh, 590px);
+  min-height: 420px;
+  margin-inline: auto;
+  padding: 0 0.5rem;
+}
+
+.lanyard-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lanyard-wrapper.is-ready .lanyard-canvas {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lanyard-canvas:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+.lanyard-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  touch-action: pan-y;
+}
+
+.lanyard-fallback::before,
+.lanyard-fallback::after {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 160px;
+  content: '';
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: repeating-linear-gradient(
+    90deg,
+    #171717 0 4px,
+    #282828 4px 6px
+  );
+}
+
+.lanyard-fallback::before {
+  transform: translateX(-11px) rotate(12deg);
+}
+
+.lanyard-fallback::after {
+  transform: translateX(11px) rotate(-12deg);
+}
+
+.lanyard-fallback-card {
+  position: relative;
+  z-index: 1;
+  width: min(88%, 330px);
+  height: min(76%, 430px);
+  min-height: 280px;
+  transform: perspective(1000px)
+    rotateX(var(--fallback-rotate-x, 0deg))
+    rotateY(var(--fallback-rotate-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.lanyard-fallback-card.is-flipped {
+  transform: perspective(1000px)
+    rotateX(var(--fallback-rotate-x, 0deg))
+    rotateY(calc(var(--fallback-rotate-y, 0deg) + 180deg));
+}
+
+.lanyard-fallback-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 3px solid var(--color-lime);
+  border-radius: 18px;
+  background: #171717;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backface-visibility: hidden;
+  text-align: center;
+}
+
+.lanyard-fallback {
+  touch-action: pan-y;
+}
+
+.lanyard-fallback-face strong {
+  color: var(--color-white);
+  font-size: 1.15rem;
+}
+
+.lanyard-fallback-front {
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0;
+  padding: 0;
+  border-top-color: var(--color-lime);
+}
+
+.lanyard-fallback-front::after {
+  position: absolute;
+  inset: 50% 0 0;
+  content: '';
+  background: linear-gradient(transparent, rgba(12, 11, 11, 0.88));
+  pointer-events: none;
+}
+
+.lanyard-fallback-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.lanyard-fallback-front strong {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.1rem;
+  text-align: center;
+}
+
+.lanyard-fallback-face span {
+  margin-top: 0.45rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.lanyard-fallback-face small {
+  margin-top: 1rem;
+  color: var(--color-teal);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.lanyard-fallback-back {
+  border-top-color: var(--color-teal);
+  transform: rotateY(180deg);
+}
+
+.lanyard-status {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 2.85rem;
+  left: 0.75rem;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.lanyard-canvas:focus-visible,
+.lanyard-fallback-card:focus-visible,
+.lanyard-wrapper:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 4px;
+}
+
+/* ---------- Tactile CTA ---------- */
+
+.tactile-button {
+  position: relative;
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-near-black);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  vertical-align: middle;
+  text-decoration: none;
+}
+
+.tactile-button-eyes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.22rem;
+  padding: 0.4rem 0.65rem;
+  pointer-events: none;
+}
+
+.tactile-button-eye {
+  display: block;
+  width: 0.6rem;
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.tactile-button-pupil {
+  display: block;
+  width: 0.32rem;
+  height: 0.32rem;
+  margin: 0.14rem;
+  border-radius: 50%;
+  background-color: var(--color-near-black);
+  transform: translate(var(--pupil-x, 0), var(--pupil-y, 0));
+  transition: transform 0.1s ease-out;
+}
+
+.tactile-button-surface {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.55rem;
+  border: 2px solid var(--color-lime);
+  border-radius: inherit;
+  background-color: var(--color-lime);
+  color: var(--color-near-black);
+  box-shadow: 0 5px 0 #91a300, 0 8px 18px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.tactile-button:hover .tactile-button-surface,
+.tactile-button:focus-visible .tactile-button-surface {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 0 #91a300, 0 10px 20px rgba(0, 0, 0, 0.24);
+}
+
+.tactile-button.has-eyes:hover .tactile-button-surface,
+.tactile-button.has-eyes:focus-visible .tactile-button-surface {
+  transform: rotate(-8deg);
+  transform-origin: 12% 50%;
+}
+
+.tactile-button:active .tactile-button-surface {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #91a300, 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.tactile-button.btn-secondary-accent .tactile-button-surface {
+  border-color: rgba(255, 255, 255, 0.62);
+  background-color: rgba(12, 11, 11, 0.82);
+  color: var(--color-white);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.48);
+}
+
+.tactile-button.btn-secondary-accent:hover .tactile-button-surface,
+.tactile-button.btn-secondary-accent:focus-visible .tactile-button-surface {
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.48);
+}
+
+.tactile-button.btn-secondary-accent:active .tactile-button-surface {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.48);
+}
+
+.tactile-button-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .lanyard-wrapper {
+    width: min(100%, 520px);
+    height: min(66svh, 540px);
+    min-height: 360px;
+  }
+}
+
+.tactile-button:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+}
+
+.tactile-button:not([href]) {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-button-surface {
+    transition: none;
+  }
+
+  .tactile-button-pupil {
+    transition: none;
+    transform: none;
+  }
+
+  .tactile-button.has-eyes:hover .tactile-button-surface,
+  .tactile-button.has-eyes:focus-visible .tactile-button-surface {
+    transform: none;
+  }
+}

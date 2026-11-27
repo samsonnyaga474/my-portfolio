@@ -1,0 +1,60 @@
+# Personal Portfolio Project Rules
+
+## Technology
+- React with Vite.
+- Bootstrap for useful layout and responsive utilities.
+- React Bits for selected animations and visual components.
+- Plain HTML-style JSX and normal CSS.
+- JavaScript for interactions when necessary.
+- Do not introduce Tailwind CSS.
+
+## Coding Style
+- Write code at a beginner-friendly student level.
+- Use simple, readable HTML-style JSX.
+- Use ordinary CSS wherever possible.
+- Use straightforward JavaScript functions.
+- Give components and CSS classes descriptive names.
+- Write code in properly spaced and formatted blocks.
+- Avoid unnecessarily advanced programming patterns.
+- Avoid complicated custom hooks and excessive abstractions.
+- Do not compress code into unreadable one-line expressions.
+- Add natural comments explaining important sections.
+- Keep code easy for a student to understand, explain and edit.
+
+## Design Colours
+- Lime: #E3FF00
+- Teal: #01A79E
+- Orange: #FF6A00
+- Near-black: #0C0B0B
+- Dark surface: #141414
+- White: #FFFFFF
+
+## Design Direction
+Create a premium, modern and professional personal developer portfolio.
+Avoid generic AI-looking designs, purple-blue gradients, gradient text,
+excessive glassmorphism and unnecessary animations.
+
+## Signature Scroll Animation
+The TicketsKenya-inspired car-window scroll transition is mandatory.
+- Use full-screen sticky sections.
+- Let incoming sections progressively take over the viewport.
+- Previous sections should move away as the next section arrives.
+- Make the transition continuous and cinematic.
+- Do not replace this with ordinary fade-in-on-scroll animations.
+- Support mobile screens and reduced-motion preferences.
+
+## Images
+- Use professional temporary images where necessary.
+- Keep image references organised centrally.
+- Make images responsive.
+- Include sensible image fallbacks.
+- Do not invent personal photographs or achievements.
+
+## Development Rules
+- Inspect the existing project before editing.
+- Do not delete unrelated files.
+- Do not install unnecessary dependencies.
+- Prefer simple solutions over complicated ones.
+- Test the website after major changes.
+- Explain important implementation decisions clearly.
+- Do not invent qualifications, employment history or achievements.
